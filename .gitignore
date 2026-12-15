@@ -8,3 +8,4 @@ backups/
 .deploy-state/
 data/
 logs/
+.gitsecret
