@@ -123,6 +123,23 @@ Only with `LIVEKIT_ENABLED=true` (LiveKit SFU, see `docs/operations/livekit-netw
 | [livekit-network-requirements.md](./docs/operations/livekit-network-requirements.md) | LiveKit DNS, TLS, ports, host sizing, region |
 | [livekit-rollback.md](./docs/operations/livekit-rollback.md) | Back to the mesh/coturn, step by step |
 
+## MCP, IndexNow and public origin
+
+Public origin for this site is `https://2blanguage.com`. Copy `.env.mcp.example` to `.env.mcp` (`chmod 600`) only on the VPS. Keep protected OAuth off until certificates, a separate identity database, and operator approval exist.
+
+Public MCP activation (after the matching backend/frontend images and this nginx template are deployed):
+
+```bash
+# in /opt/tobe-prod/.env.mcp
+AgentInterface__Enabled=true
+AgentInterface__ProductionEnabled=true
+AgentInterface__PublicOrigin=https://2blanguage.com/
+```
+
+Then `./deploy.sh backend-env` and `./deploy.sh nginx`. Protected resources stay disabled unless `McpIdentity__ProductionEnabled=true` and every certificate/database prerequisite is present.
+
+IndexNow: put the same key in `.env.mcp` (`IndexNow__Key`) and `.env` (`INDEXNOW_KEY`), then enable `IndexNow__Enabled=true` only in production.
+
 ## Health
 
 ```bash

@@ -38,6 +38,7 @@ ensure_dirs() {
     "$ROOT/data/certbot" \
     "$ROOT/logs/nginx" \
     "$ROOT/backups" \
+    "$ROOT/.mcp-secrets/identity" \
     "$STATE_DIR"
 }
 

@@ -1,6 +1,8 @@
 .env
 .env.*
 !.env.example
+!.env.mcp.example
+.mcp-secrets/
 *.pem
 *.log
 .DS_Store
